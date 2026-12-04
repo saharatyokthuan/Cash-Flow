@@ -54,10 +54,6 @@ const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g,
   m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
 function save(){
-  // Rate limit: only save if 500ms has passed since last save
-  const now = Date.now();
-  if(now - (save.last || 0) < 500) return save.last || false;
-  save.last = now;
   try{
     localStorage.setItem(KEY, JSON.stringify(db));
     return true;
@@ -93,7 +89,6 @@ function load(){
     });
   }
 }
-EOF
 
 function toast(msg, type=''){
   const t = $('toast'); if(!t) return;
